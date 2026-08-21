@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha | Web Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{--bg:#111;--card:#1b1b1b;--purple:#d000ff;--purple2:#8b00ff;--text:#fff;--muted:#a7a7a7}
+body{font-family:Poppins,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{color:inherit;text-decoration:none} .container{width:90%;max-width:1200px;margin:auto}
+.section{padding:110px 0}.section-title{text-align:center;margin-bottom:60px}
+.section-title span{color:var(--purple);font-size:14px;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+.section-title h2{font-size:42px;margin-top:10px}.section-title p{color:var(--muted);max-width:600px;margin:15px auto;line-height:1.8}
+.glow{position:fixed;width:450px;height:450px;border-radius:50%;background:rgba(208,0,255,.08);filter:blur(100px);pointer-events:none;z-index:-1}
+.glow.one{top:5%;left:-200px}.glow.two{right:-200px;top:45%}
+
+header{position:fixed;top:0;left:0;width:100%;z-index:1000;background:rgba(17,17,17,.85);backdrop-filter:blur(15px);border-bottom:1px solid rgba(255,255,255,.04)}
+nav{height:75px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:700}.logo span{color:var(--purple)}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+.nav-links a{color:#ddd;font-size:13px;transition:.3s}.nav-links a:hover,.nav-links a.active{color:var(--purple)}
+.menu-btn{display:none;font-size:24px;cursor:pointer}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:75px}
+.hero-content{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px}
+.hero-text{animation:fadeUp 1s ease}.small-heading{font-size:21px;font-weight:600}
+.hero h1{font-size:clamp(48px,7vw,82px);line-height:1.05;font-weight:800}
+.hero h1 span{color:var(--purple);text-shadow:0 0 25px rgba(208,0,255,.45)}
+.profession{font-size:clamp(21px,3vw,30px);font-weight:600;margin-top:15px}.profession span{color:var(--purple)}
+.typing-line{margin-top:25px;color:#d7d7d7;font-size:17px;line-height:1.8;min-height:58px;max-width:600px}
+.hero-description{color:var(--muted);margin-top:15px;line-height:1.8;max-width:570px;font-size:14px}
+.hero-buttons{display:flex;gap:15px;margin-top:30px}
+.main-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 23px;border-radius:30px;border:1px solid var(--purple);color:white;font-size:13px;font-weight:600;transition:.3s}
+.main-btn:hover{background:var(--purple);box-shadow:0 0 25px rgba(208,0,255,.45);transform:translateY(-3px)}
+.hero-socials{display:flex;gap:12px;margin-top:25px}.hero-socials a{width:37px;height:37px;border:1px solid var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--purple);transition:.3s}
+.hero-socials a:hover{background:var(--purple);color:white;box-shadow:0 0 20px rgba(208,0,255,.5);transform:translateY(-4px)}
+.hero-image{display:flex;justify-content:center;align-items:center}
+.profile-ring{width:390px;height:390px;padding:7px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#5700ff,var(--purple));box-shadow:0 0 20px rgba(208,0,255,.5),0 0 70px rgba(208,0,255,.2);animation:floating 4s ease-in-out infinite}
+.profile-inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#202020;border:6px solid #111}
+.profile-inner img{width:100%;height:100%;object-fit:cover}
+
+.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.about-box{background:var(--card);border:1px solid rgba(255,255,255,.06);padding:35px;border-radius:20px}
+.about-icon{width:65px;height:65px;display:flex;align-items:center;justify-content:center;border-radius:15px;background:rgba(208,0,255,.1);color:var(--purple);font-size:27px;margin-bottom:20px}
+.about-box h3{font-size:30px}.about-box h3 span,.about-text h3 span{color:var(--purple)}
+.about-box p,.about-text p{color:var(--muted);line-height:1.9;margin-top:15px}
+.about-text h3{font-size:30px}
+
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:30px}
+.service-card{background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:40px;position:relative;overflow:hidden;transition:.4s}
+.service-card:hover{transform:translateY(-10px);border-color:rgba(208,0,255,.35);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.service-number{color:var(--purple);font-size:13px;font-weight:700;letter-spacing:2px}
+.service-icon{width:70px;height:70px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:rgba(208,0,255,.1);color:var(--purple);font-size:28px;margin:25px 0}
+.service-card h3{font-size:25px;margin-bottom:15px}.service-card p{color:var(--muted);line-height:1.8;font-size:14px}
+.service-list{margin-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none}
+.service-list li{color:#ddd;font-size:13px}.service-list li i{color:var(--purple);margin-right:7px}
+
+.skills-container{max-width:850px;margin:auto}.skill{margin-bottom:25px}
+.skill-info{display:flex;justify-content:space-between;margin-bottom:9px;font-size:14px}.skill-info span:last-child{color:var(--purple)}
+.skill-bar{width:100%;height:7px;border-radius:10px;background:#292929;overflow:hidden}
+.skill-progress{height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,var(--purple2),var(--purple));transition:width 1.5s ease}
+
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.project-card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:20px;overflow:hidden;transition:.4s}
+.project-card:hover{transform:translateY(-8px);border-color:rgba(208,0,255,.35)}
+.project-image{height:250px;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(208,0,255,.35),rgba(80,0,255,.25)),#1a1a1a;display:flex;align-items:center;justify-content:center}
+.project-image i{font-size:65px;color:white;opacity:.8}.project-content{padding:25px}
+.project-category{color:var(--purple);font-size:11px;text-transform:uppercase;letter-spacing:2px}
+.project-content h3{font-size:21px;margin:8px 0}.project-content p{color:var(--muted);font-size:13px;line-height:1.7}
+
+.project-password {
+    color: var(--purple);
+    font-size: 13px;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.preview-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.preview-btn:hover {
+    background: var(--purple2);
+    box-shadow: 0 0 15px rgba(208,0,255,0.4);
+}
+
+/* MODAL POPUP STYLING */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+.modal-container {
+    position: relative;
+    width: 92%;
+    max-width: 1050px;
+    height: 85vh;
+    background: var(--card);
+    border: 1px solid rgba(208,0,255,0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    transform: scale(0.95);
+    transition: 0.3s ease;
+}
+.modal-overlay.active .modal-container {
+    transform: scale(1);
+}
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 25px;
+    background: #151515;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.modal-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--purple);
+}
+.close-modal {
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: #fff;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.close-modal:hover {
+    background: var(--purple);
+    color: #fff;
+}
+.modal-body {
+    flex: 1;
+    width: 100%;
+    background: #111;
+}
+.modal-body iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+.contact-box{max-width:850px;margin:auto;text-align:center;background:var(--card);border:1px solid rgba(208,0,255,.2);padding:60px 30px;border-radius:25px}
+.contact-box h2{font-size:38px}.contact-box h2 span{color:var(--purple)}.contact-box p{color:var(--muted);max-width:600px;margin:15px auto 30px;line-height:1.8}
+.contact-details{display:flex;justify-content:center;flex-wrap:wrap;gap:25px;margin-bottom:30px}.contact-item{color:#ddd;font-size:13px}.contact-item i{color:var(--purple);margin-right:7px}
+footer{border-top:1px solid rgba(255,255,255,.06);padding:25px 0;text-align:center}footer p{color:#777;font-size:12px}footer span{color:var(--purple)}
+.reveal{opacity:0;transform:translateY(40px);transition:.8s ease}.reveal.active{opacity:1;transform:translateY(0)}
+@keyframes floating{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+.hero-content{grid-template-columns:1fr;text-align:center}.hero-text{order:1}.hero-image{order:0}
+.hero-description,.typing-line{margin-left:auto;margin-right:auto}.hero-buttons,.hero-socials{justify-content:center}
+.profile-ring{width:300px;height:300px}.about-grid{grid-template-columns:1fr}.services-grid,.projects-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+.section{padding:80px 0}.section-title h2{font-size:32px}
+.nav-links{position:absolute;top:75px;left:0;width:100%;background:#151515;flex-direction:column;gap:0;padding:10px 0;display:none}
+.nav-links.active{display:flex}.nav-links li{width:100%;text-align:center}.nav-links a{display:block;padding:13px}.menu-btn{display:block}
+.hero{padding-top:120px}.hero h1{font-size:52px}.profile-ring{width:250px;height:250px}.service-card{padding:28px}.service-list{grid-template-columns:1fr}
+.contact-box h2{font-size:30px}
+}
+@media(max-width:450px){
+.container{width:92%}.hero h1{font-size:44px}.profession{font-size:21px}.typing-line{font-size:15px}
+.hero-buttons{flex-direction:column;align-items:center}.profile-ring{width:220px;height:220px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<header>
+<div class="container">
+<nav>
+<a href="#home" class="logo">A<span>y</span>esha.</a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#home" class="active">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+<div class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></div>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+
+<div class="hero-image">
+<div class="profile-ring">
+<div class="profile-inner">
+<img src="my-photo.jpg" alt="Ayesha">
+</div>
+</div>
+</div>
+
+<div class="hero-text">
+<div class="small-heading">Hello, I'm</div>
+<h1><span>Ayesha</span></h1>
+<div class="profession">And I'm a <span>Web Designer</span></div>
+
+<div class="typing-line"><span id="typingText"></span></div>
+
+<p class="hero-description">
+I create beautiful, responsive and meaningful websites — from small
+creative experiences to professional business and e-commerce websites.
+</p>
+
+<div class="hero-buttons">
+<a href="#contact" class="main-btn">
+Let's Create Together <i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+
+<div class="hero-socials">
+    <a href="mailto:ayesha.91760@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+    <a href="https://wa.me/923077150244" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+</div>
+
+
+</div>
+</div>
+</section>
+
+  
+<section class="section" id="projects">
+<div class="container">
+<div class="section-title reveal">
+<span>My Work</span>
+<h2>Featured Projects</h2>
+<p>A few examples of the type of websites I create. Click explore to view them live!</p>
+</div>
+
+<div class="projects-grid">
+
+<!-- BIRTHDAY WEBSITE -->
+<div class="project-card reveal">
+<div class="project-image"><i class="fa-solid fa-cake-candles"></i></div>
+<div class="project-content">
+<div class="project-category">Creative Mini Website</div>
+<h3>Birthday Surprise</h3>
+<p>A personalized interactive birthday experience with animations, messages and memorable moments.</p>
+<div class="project-password"><i class="fa-solid fa-lock"></i> Password: <strong>643524</strong></div>
+<button class="preview-btn" onclick="openModal('https://ayesha-44463.github.io/Birthday-Website-/', 'Birthday Surprise Website')">
+    EXPLORE BIRTHDAY WEBSITE ↗
+</button>
+</div>
+</div>
+
+<!-- PROPOSAL WEBSITE -->
+<div class="project-card reveal">
+<div class="project-image"><i class="fa-solid fa-heart"></i></div>
+<div class="project-content">
+<div class="project-category">Creative Mini Website</div>
+<h3>Romantic Proposal</h3>
+<p>A beautiful personalized proposal website created to turn an important moment into a digital memory.</p>
+<div class="project-password"><i class="fa-solid fa-lock"></i> Password: <strong>LUV-X29</strong></div>
+<button class="preview-btn" onclick="openModal('https://ayesha-44463.github.io/Proposal-/', 'Romantic Proposal Website')">
+    EXPLORE PROPOSAL WEBSITE ↗
+</button>
+</div>
+</div>
+
+<!-- BUSINESS WEBSITE -->
+<div class="project-card reveal">
+<div class="project-image"><i class="fa-solid fa-building"></i></div>
+<div class="project-content">
+<div class="project-category">Business Website</div>
+<h3>Modern Business Website</h3>
+<p>A clean and professional responsive website designed to represent a modern business online.</p>
+<button class="preview-btn" onclick="openModal('https://ayesha-44463.github.io/Business-website-/', 'Modern Business Website')">
+    EXPLORE BUSINESS WEBSITE ↗
+</button>
+</div>
+</div>
+  
+<!-- TECH WEBSITE -->
+<div class="project-card reveal">
+<div class="project-image"><i class="fa-solid fa-laptop-code"></i></div>
+<div class="project-content">
+<div class="project-category">Tech Website</div>
+<h3>Modern Tech Platform</h3>
+<p>A cutting-edge technology website concept featuring sleek design and digital solutions.</p>
+<button class="preview-btn" onclick="openModal('https://ayesha-44463.github.io/Tech-Website-/', 'Modern Tech Platform')">
+    EXPLORE TECH WEBSITE ↗
+</button>
+</div>
+</div>
+
+<!-- SHOPPING WEBSITE -->
+<div class="project-card reveal">
+<div class="project-image"><i class="fa-solid fa-bag-shopping"></i></div>
+<div class="project-content">
+<div class="project-category">E-Commerce</div>
+<h3>Online Shopping Store</h3>
+<p>A modern shopping website concept with product presentation, categories and a smooth user experience.</p>
+<button class="preview-btn" onclick="openModal('https://ayesha-44463.github.io/Shopping-/', 'Online Shopping Store')">
+    EXPLORE SHOPPING WEBSITE ↗
+</button>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- PROJECT PREVIEW MODAL POPUP -->
+<div class="modal-overlay" id="projectModal">
+    <div class="modal-container">
+        <div class="modal-header">
+            <span class="modal-title" id="modalTitle">Live Preview</span>
+            <button class="close-modal" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body">
+            <iframe id="modalIframe" src=""></iframe>
+        </div>
+    </div>
+</div>
+
+<section class="section" id="about">
+<div class="container">
+<div class="section-title reveal">
+<span>About Me</span>
+<h2>Turning Ideas Into Websites</h2>
+<p>Every website starts with an idea. My job is to turn that idea into something people can see, feel and use.</p>
+</div>
+
+<div class="about-grid">
+<div class="about-box reveal">
+<div class="about-icon"><i class="fa-solid fa-code"></i></div>
+<h3>Design. <span>Build.</span> Inspire.</h3>
+<p>I enjoy creating websites that are not only beautiful, but also responsive, interactive and easy to use.</p>
+</div>
+
+<div class="about-text reveal">
+<h3>Hi, I'm <span>Ayesha.</span></h3>
+<p>I'm a web designer who loves transforming thoughts, ideas and emotions into digital experiences.</p>
+<p>Whether it's a small birthday surprise website, a romantic proposal experience, a business website, or a complete online store — I focus on creating something that feels unique to the person or brand.</p>
+<p>My goal is simple: <strong>you bring the idea, I bring it to life.</strong></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="services">
+<div class="container">
+<div class="section-title reveal">
+<span>What I Create</span>
+<h2>My Services</h2>
+<p>From personal surprises to professional online businesses, I create websites according to your idea and purpose.</p>
+</div>
+
+<div class="services-grid">
+
+<div class="service-card reveal">
+<div class="service-number">01 / CREATIVE</div>
+<div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+<h3>Creative Mini Websites</h3>
+<p>Small but memorable websites designed for special moments, personal surprises and creative experiences.</p>
+<ul class="service-list">
+<li><i class="fa-solid fa-check"></i>Birthday Wishes</li>
+<li><i class="fa-solid fa-check"></i>Proposal Websites</li>
+<li><i class="fa-solid fa-check"></i>Anniversary</li>
+<li><i class="fa-solid fa-check"></i>Celebration</li>
+<li><i class="fa-solid fa-check"></i>Surprise Websites</li>
+<li><i class="fa-solid fa-check"></i>Interactive Experiences</li>
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<div class="service-card reveal">
+<div class="service-number">02 / PROFESSIONAL</div>
+<div class="service-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+<h3>Business & E-Commerce</h3>
+<p>Modern and responsive websites for businesses, brands, stores and people who want to grow online.</p>
+<ul class="service-list">
+<li><i class="fa-solid fa-check"></i>Business Websites</li>
+<li><i class="fa-solid fa-check"></i>E-Commerce Stores</li>
+<li><i class="fa-solid fa-check"></i>Shopping Websites</li>
+<li><i class="fa-solid fa-check"></i>Product Catalogs</li>
+<li><i class="fa-solid fa-check"></i>Landing Pages</li>
+<li><i class="fa-solid fa-check"></i>Responsive Design</li>
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="skills">
+<div class="container">
+<div class="section-title reveal">
+<span>My Skills</span>
+<h2>What I Work With</h2>
+<p>Technologies and skills I use to build modern websites.</p>
+</div>
+
+<div class="skills-container">
+<div class="skill reveal"><div class="skill-info"><span>HTML</span><span>95%</span></div><div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div></div>
+<div class="skill reveal"><div class="skill-info"><span>CSS</span><span>92%</span></div><div class="skill-bar"><div class="skill-progress" data-width="92%"></div></div></div>
+<div class="skill reveal"><div class="skill-info"><span>JavaScript</span><span>85%</span></div><div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div></div>
+<div class="skill reveal"><div class="skill-info"><span>Responsive Design</span><span>95%</span></div><div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div></div>
+<div class="skill reveal"><div class="skill-info"><span>UI / UX Design</span><span>88%</span></div><div class="skill-bar"><div class="skill-progress" data-width="88%"></div></div></div>
+</div>
+</div>
+</section>
+
+
+<section class="section" id="contact">
+<div class="container">
+<div class="contact-box reveal">
+<h2>Have an idea? <span>Let's create it.</span></h2>
+<p>Tell me what you're imagining and let's bring it to life.</p>
+<div class="contact-details">
+<div class="contact-item"><i class="fa-solid fa-envelope"></i> <a href="mailto:ayesha.91760@gmail.com">ayesha.91760@gmail.com</a></div>
+<div class="contact-item"><i class="fa-brands fa-whatsapp"></i> <a href="https://wa.me/923077150244" target="_blank">WhatsApp Me</a></div>
+</div>
+<a href="mailto:ayesha.91760@gmail.com" class="main-btn">
+Let's Work Together <i class="fa-solid fa-arrow-right"></i>
+</a>
+</div>
+</div>
+</section>
+
+
+<footer>
+<div class="container">
+<p>© 2026 <span>Ayesha</span>. Designed & Built with creativity.</p>
+</div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+navLinks.classList.toggle("active");
+const icon=menuBtn.querySelector("i");
+icon.classList.toggle("fa-bars");
+icon.classList.toggle("fa-xmark");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("active");
+const icon=menuBtn.querySelector("i");
+icon.classList.add("fa-bars");
+icon.classList.remove("fa-xmark");
+});
+});
+
+const typingText=document.getElementById("typingText");
+const lines=[
+"You imagine it. I design it. Together, we bring it to life.",
+"Your thoughts deserve a beautiful digital experience.",
+"I turn your ideas into websites people remember.",
+"You bring the idea. I bring it to life."
+];
+let lineIndex=0,charIndex=0,deleting=false;
+
+function typeEffect(){
+const currentLine=lines[lineIndex];
+if(!deleting){
+typingText.textContent=currentLine.substring(0,charIndex+1);
+charIndex++;
+if(charIndex===currentLine.length){
+deleting=true;
+setTimeout(typeEffect,2200);
+return;
+}
+}else{
+typingText.textContent=currentLine.substring(0,charIndex-1);
+charIndex--;
+if(charIndex===0){
+deleting=false;
+lineIndex=(lineIndex+1)%lines.length;
+}
+}
+setTimeout(typeEffect,deleting?35:65);
+}
+typeEffect();
+
+const reveals=document.querySelectorAll(".reveal");
+function revealOnScroll(){
+reveals.forEach(element=>{
+if(element.getBoundingClientRect().top<window.innerHeight-80)
+element.classList.add("active");
+});
+}
+window.addEventListener("scroll",revealOnScroll);
+revealOnScroll();
+
+const skillProgress=document.querySelectorAll(".skill-progress");
+let skillsAnimated=false;
+function animateSkills(){
+const section=document.getElementById("skills");
+if(section.getBoundingClientRect().top<window.innerHeight-100&&!skillsAnimated){
+skillProgress.forEach(bar=>bar.style.width=bar.getAttribute("data-width"));
+skillsAnimated=true;
+}
+}
+window.addEventListener("scroll",animateSkills);
+animateSkills();
+
+const sections=document.querySelectorAll("section");
+const navItems=document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll",()=>{
+let current="";
+sections.forEach(section=>{
+if(window.scrollY>=section.offsetTop-150) current=section.id;
+});
+navItems.forEach(link=>{
+link.classList.toggle("active",link.getAttribute("href")==="#"+current);
+});
+});
+
+/* MODAL CONTROL FUNCTIONS */
+function openModal(url, title) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalIframe').src = url;
+    document.getElementById('projectModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    document.getElementById('projectModal').classList.remove('active');
+    document.getElementById('modalIframe').src = '';
+    document.body.style.overflow = 'auto';
+}
+
+window.addEventListener('click', (e) => {
+    const modal = document.getElementById('projectModal');
+    if (e.target === modal) {
+        closeModal();
+    }
+});
+</script>
+
+</body>
+</html>
